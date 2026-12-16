@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Practice</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<!-- ========== LOGIN ========== -->
+<main id="loginView" class="center">
+  <form class="glass auth" autocomplete="on">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.1-4.1 1.4 1.4L11 16Z"/></svg>
+    </div>
+    <h1>ברוכים הבאים</h1>
+    <p class="sub">התחברו כדי להמשיך</p>
+
+    <label class="field">
+      <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5Z"/></svg>
+      <input id="username" placeholder="שם משתמש" autocomplete="username" required>
+    </label>
+
+    <label class="field">
+      <svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg>
+      <input id="password" type="password" placeholder="סיסמה" autocomplete="current-password" required>
+      <button type="button" id="eye" class="icon-btn" aria-label="הצג סיסמה">
+        <svg class="eye-on" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+        <svg class="eye-off hidden" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2z"/></svg>
+      </button>
+    </label>
+
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn primary" id="loginBtn"><span>התחברות</span><i class="spin hidden"></i></button>
+  </form>
+</main>
+
+<!-- ========== DASHBOARD ========== -->
+<div id="homeView" class="hidden">
+  <header class="glass topbar">
+    <div class="brand">
+      <div class="logo sm"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg></div>
+      <b>JWT Practice</b>
+    </div>
+    <div class="me">
+      <div class="avatar" id="avatar"></div>
+      <div class="who"><b id="meName"></b><span id="meRole" class="badge"></span></div>
+      <button class="btn ghost" id="logout">
+        <svg viewBox="0 0 24 24"><path d="M10 17v-3H3v-4h7V7l5 5-5 5Zm4-14h7v18h-7v-2h5V5h-5V3Z"/></svg>
+        <span>התנתקות</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h2 id="hello"></h2>
+        <p id="heroSub"></p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="glass stat"><span>ההרשאה שלך</span><b id="statRole">-</b></div>
+      <div class="glass stat"><span>ההערות שלך</span><b id="statNotes">0</b></div>
+      <div class="glass stat">
+        <span>תוקף ה-session</span><b id="statTimer">--:--</b>
+        <button class="btn mini" id="refreshBtn">רענן טוקן</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="glass card">
+        <h3>ההערות שלי <small>נשמר בזיכרון בלבד, בלי DB</small></h3>
+        <form id="noteForm" class="inline">
+          <input id="noteText" placeholder="כתבו הערה חדשה..." maxlength="200" autocomplete="off">
+          <button class="btn primary sq">הוספה</button>
+        </form>
+        <ul id="notes" class="notes"></ul>
+      </section>
+
+      <section class="glass card">
+        <h3>בדיקת הרשאות <small>לחצו על בקשה כדי לשלוח אותה</small></h3>
+        <div id="perms" class="perms"></div>
+      </section>
+
+      <section class="glass card wide admin-only hidden" id="adminPanel">
+        <h3>פאנל ניהול <small>גלוי למנהלים בלבד</small></h3>
+        <div class="two">
+          <div><h4>משתמשים</h4><table id="usersTbl"><thead><tr><th>משתמש</th><th>תפקיד</th><th>הערות</th></tr></thead><tbody></tbody></table></div>
+          <div><h4>לוגים אחרונים <button class="btn mini" id="logsBtn">רענן</button></h4><pre id="logs" class="console"></pre></div>
+        </div>
+      </section>
+
+      <section class="glass card wide">
+        <h3>תשובת השרת</h3>
+        <div class="resp-head"><span id="respStatus" class="pill">-</span><code id="respReq">עוד לא נשלחה בקשה</code></div>
+        <pre id="out" class="console">-</pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>
