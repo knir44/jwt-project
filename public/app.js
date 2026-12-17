@@ -32,10 +32,12 @@ async function raw(method, url, body) {
   return { status: res.status, data: await res.json().catch(() => ({})) };
 }
 
-// calls the API; if the access token expired, silently refresh once and retry
+// calls the API; if the access token is gone/expired, silently refresh once and retry.
+// NOTE: the browser deletes the access cookie when it expires (Max-Age), so the server
+// usually answers "Not logged in" (no cookie) rather than "Token expired" - handle both.
 async function api(method, url, body) {
   let r = await raw(method, url, body);
-  if (r.status === 401 && r.data.error === 'Token expired') {
+  if (r.status === 401 && ['Token expired', 'Not logged in'].includes(r.data.error)) {
     const rf = await raw('POST', '/api/refresh');
     if (rf.status === 200) r = await raw(method, url, body);
   }

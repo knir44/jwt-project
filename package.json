@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node scripts/start.js",
     "dev": "node scripts/start.js --watch",
-    "server": "node server.js"
+    "server": "node server.js",
+    "demo": "node scripts/tamper-demo.js"
   },
   "keywords": [],
   "author": "",
